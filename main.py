@@ -12,7 +12,7 @@ import os
 import struct
 import zlib
 
-VERSION = 3
+VERSION = 4
 S = 2048  # supersampled canvas; output is S//2
 
 # 5x7 bitmap glyphs, rows top to bottom, '#' = ink.
@@ -223,7 +223,32 @@ def design3():
     return cv
 
 
-DESIGNS = {1: design1, 2: design2, 3: design3}
+def design4():
+    ink, teal, cream, amber = (8, 30, 38), (16, 96, 104), (245, 233, 200), (240, 165, 60)
+    cv = Canvas(ink)
+    patch_base(cv, ink, teal, ink)
+    # ear tufts + body: one big owl silhouette
+    cv.poly([(620, 640), (700, 380), (880, 560)], cream)
+    cv.poly([(1428, 640), (1348, 380), (1168, 560)], cream)
+    cv.ellipse(1024, 1050, 430, 520, cream)
+    cv.ellipse(1024, 1220, 300, 330, teal)          # belly panel
+    for ex in (850, 1198):                          # huge watchful eyes
+        cv.circle(ex, 880, 165, ink)
+        cv.circle(ex, 880, 105, amber)
+        cv.circle(ex, 880, 48, ink)
+        cv.circle(ex - 34, 842, 20, cream)
+    cv.poly([(1024, 1010), (1095, 1095), (1024, 1180), (953, 1095)], amber)  # beak
+    for i, y in enumerate((1300, 1400, 1500)):      # circuit belly lights
+        for dx in (-120, 0, 120):
+            cv.circle(1024 + dx, y, 26, amber if (i + dx) % 2 else cream)
+    cv.line(560, 1620, 1490, 1620, 42, teal)        # branch
+    stars(cv, [(470, 600, 58), (1580, 620, 58), (1600, 1180, 46)], cream)
+    cv.arc_text("NIGHT SHIFT", 1024, 1024, 745, 15, cream, top=True, spread=0.125)
+    cv.text("AI OPERATOR", 1024, 1780, 11, cream)
+    return cv
+
+
+DESIGNS = {1: design1, 2: design2, 3: design3, 4: design4}
 
 
 def render():
