@@ -12,7 +12,7 @@ import os
 import struct
 import zlib
 
-VERSION = 4
+VERSION = 5
 S = 2048  # supersampled canvas; output is S//2
 
 # 5x7 bitmap glyphs, rows top to bottom, '#' = ink.
@@ -248,7 +248,25 @@ def design4():
     return cv
 
 
-DESIGNS = {1: design1, 2: design2, 3: design3, 4: design4}
+def design5():
+    """Champion: a great crescent cradles the operator's head."""
+    navy, cream, orange = (14, 22, 52), (246, 234, 201), (238, 118, 44)
+    cv = Canvas((7, 10, 28))
+    patch_base(cv, navy, cream, navy)
+    cv.circle(890, 1090, 530, cream)               # the moon
+    cv.circle(1090, 965, 465, navy)                # bite -> crescent
+    cv.ellipse(1100, 1120, 640, 215, orange, rot=-0.38)   # orbit band
+    cv.ellipse(1100, 1120, 585, 165, navy, rot=-0.38)
+    robot_head(cv, 1110, 1085, 580, cream, navy, orange)
+    cv.circle(1625, 835, 56, cream)                # satellite on orbit
+    cv.circle(1625, 835, 27, orange)
+    stars(cv, [(1520, 560, 66), (530, 660, 52), (1580, 1280, 50)], cream)
+    cv.arc_text("NIGHT SHIFT", 1024, 1024, 748, 16, cream, top=True, spread=0.125)
+    cv.text("AI OPERATOR", 1024, 1745, 10, cream)
+    return cv
+
+
+DESIGNS = {1: design1, 2: design2, 3: design3, 4: design4, 5: design5}
 
 
 def render():

@@ -10,7 +10,7 @@ pure-stdlib rasterizer at 2x supersampling and downscaled to
 1024x1024. Five compositions from a nine-candidate pool are
 committed as successive revisions, champion last.
 
-Current revision: 1 (crescent and stars).
+Current revision: 5 (crescent cradling the operator's head).
 
 ## Run it
 
