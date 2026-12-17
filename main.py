@@ -12,7 +12,7 @@ import os
 import struct
 import zlib
 
-VERSION = 2
+VERSION = 3
 S = 2048  # supersampled canvas; output is S//2
 
 # 5x7 bitmap glyphs, rows top to bottom, '#' = ink.
@@ -188,7 +188,42 @@ def design2():
     return cv
 
 
-DESIGNS = {1: design1, 2: design2}
+def robot_head(cv, cx, cy, w, shell, dark, glow):
+    h = w * 0.82
+    x, y = cx - w / 2, cy - h / 2
+    cv.line(cx, y, cx, y - w * 0.22, w * 0.045, shell)       # antenna
+    cv.circle(cx, y - w * 0.27, w * 0.075, glow)
+    cv.rect(x - w * 0.09, cy - h * 0.18, w * 0.09, h * 0.36, shell)  # ears
+    cv.rect(x + w, cy - h * 0.18, w * 0.09, h * 0.36, shell)
+    r = w * 0.16
+    cv.rect(x + r, y, w - 2 * r, h, shell)
+    cv.rect(x, y + r, w, h - 2 * r, shell)
+    for px, py in [(x + r, y + r), (x + w - r, y + r),
+                   (x + r, y + h - r), (x + w - r, y + h - r)]:
+        cv.circle(px, py, r, shell)
+    cv.rect(x + w * 0.13, y + h * 0.20, w * 0.74, h * 0.42, dark)  # visor
+    cv.circle(cx - w * 0.19, cy - h * 0.02, w * 0.085, glow)       # eyes
+    cv.circle(cx + w * 0.19, cy - h * 0.02, w * 0.085, glow)
+    for i in range(4):  # mouth grille
+        cv.rect(cx - w * 0.15 + i * w * 0.085, y + h * 0.74, w * 0.045, h * 0.13, dark)
+
+
+def design3():
+    plum, cream, orange = (42, 20, 58), (245, 233, 200), (238, 118, 44)
+    cv = Canvas((20, 10, 32))
+    patch_base(cv, plum, orange, plum)
+    cv.ellipse(1024, 1060, 720, 250, orange, rot=-0.42)   # orbit band
+    cv.ellipse(1024, 1060, 660, 195, plum, rot=-0.42)
+    robot_head(cv, 1024, 1030, 620, cream, plum, orange)
+    cv.circle(1580, 720, 62, cream)                        # satellite
+    cv.circle(1580, 720, 30, orange)
+    stars(cv, [(480, 560, 62), (1500, 1330, 56), (560, 1420, 46)], cream)
+    cv.arc_text("AI OPERATOR", 1024, 1024, 730, 16, cream, top=True, spread=0.125)
+    cv.text("UNIT 07", 1024, 1720, 14, cream)
+    return cv
+
+
+DESIGNS = {1: design1, 2: design2, 3: design3}
 
 
 def render():
