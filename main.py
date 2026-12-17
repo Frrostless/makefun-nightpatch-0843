@@ -12,7 +12,7 @@ import os
 import struct
 import zlib
 
-VERSION = 1
+VERSION = 2
 S = 2048  # supersampled canvas; output is S//2
 
 # 5x7 bitmap glyphs, rows top to bottom, '#' = ink.
@@ -168,7 +168,27 @@ def design1():
     return cv
 
 
-DESIGNS = {1: design1}
+def design2():
+    ink, teal, cream, amber = (10, 26, 34), (18, 84, 92), (245, 233, 200), (240, 165, 60)
+    cv = Canvas(ink)
+    patch_base(cv, teal, cream, teal)
+    # sweeping beam first, tower silhouette over it
+    cv.poly([(820, 700), (1620, 460), (1620, 880)], amber)
+    cv.poly([(700, 1600), (760, 780), (900, 780), (960, 1600)], cream)
+    cv.rect(720, 640, 220, 150, cream)          # lamp room
+    cv.circle(830, 715, 52, amber)              # lamp
+    cv.poly([(680, 640), (830, 500), (980, 640)], cream)  # roof
+    cv.line(830, 500, 830, 455, 22, cream)      # antenna
+    cv.circle(830, 440, 30, amber)
+    for i, y in enumerate((950, 1130, 1310)):   # lit windows
+        cv.rect(795, y, 70, 90, amber if i != 1 else teal)
+    stars(cv, [(520, 620, 60), (1420, 1180, 70), (1180, 1420, 48)], cream)
+    cv.arc_text("ON WATCH", 1024, 1024, 745, 16, cream, top=True)
+    cv.text("NIGHT SHIFT", 1024, 1750, 11, cream)
+    return cv
+
+
+DESIGNS = {1: design1, 2: design2}
 
 
 def render():
